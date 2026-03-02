@@ -1,0 +1,309 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background-color: #dfedda;
+    overflow-x: hidden;
+}
+
+.hero {
+    width: 100%;
+    height: 100vh; /* Ocupa toda la pantalla inicial */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.back-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    pointer-events: none; /* Añade esta línea */
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: -1;
+    pointer-events: none; /* Añade esta línea */
+}
+
+header {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    padding: 10px 40px; 
+    z-index: 999;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo img {
+    height: 100px;
+    width: auto;
+    margin-top: 0.5cm;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+}
+
+/* --- BUSCADOR --- */
+.mid-content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative; 
+    z-index: 200; /* Aseguramos que esté por encima del video y la capa oscura */
+}
+
+.InputContainer {
+    width: 420px;
+    height: 55px;
+    background: linear-gradient(to bottom, #ffd5d5, #d3f3c8);
+    border-radius: 40px;
+    padding: 4px; /* Este es el grosor del borde de color */
+    box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.3);
+    box-sizing: border-box;
+    display: flex; /* Centra el contenido */
+}
+
+/* Regla nueva para que el form llene el espacio */
+.InputContainer form {
+    width: 100%;
+    height: 100%;
+    display: flex;
+}
+
+.input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: white; /* El fondo blanco centrado */
+    border-radius: 40px;
+    padding: 0 20px;
+    font-size: 15px;
+    box-sizing: border-box;
+    cursor: text;
+}
+
+/* --- GRID Y CONTENIDO --- */
+.page-header {
+    text-align: center;
+    padding: 40px 0;
+}
+
+.page-header h1 {
+    font-family: 'Dancing Script';
+    color: #4a5d44;
+    font-size: 2.6rem;
+}
+
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 20px 10%;
+}
+
+/* --- ESTILO TARJETA (Propiedades) --- */
+.property-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.property-card:hover {
+    transform: translateY(-5px);
+}
+
+.card-image {
+    position: relative;
+    height: 220px;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.tag-badge {
+    position: absolute;
+    top: 15px;
+    left: 0;
+    background: #7aa383;
+    color: white;
+    padding: 4px 12px;
+    font-weight: bold;
+    font-size: 0.8rem;
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.card-content h3 {
+    color: #bfa37c; /* Dorado */
+    margin-bottom: 5px;
+}
+
+.category-pill {
+    display: inline-block;
+    background: #f1f1f1;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    margin: 10px 0;
+}
+
+.divider {
+    height: 1px;
+    background: #eee;
+    margin: 10px 0;
+}
+
+.price-row {
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+/* --- FLECHAS DE PAGINACIÓN --- */
+.pagination {
+    display: flex;
+    justify-content: flex-end;
+    padding: 40px 10%;
+    gap: 10px;
+}
+
+.page-btn {
+    width: 45px;
+    height: 45px;
+    border: 1px solid #ccc;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: #666;
+    transition: 0.3s;
+}
+
+.page-btn.active {
+    background: #dcb66d;
+    color: white;
+    border-color: #dcb66d;
+}
+
+.page-btn.disabled {
+    background: #f5f5f5;
+    color: #ccc;
+    pointer-events: none;
+}
+
+/* --- FOOTER --- */
+footer {
+    background-color: #2d362a; /* Verde oscuro */
+    color: #dfedda;
+    padding: 40px 0;
+    text-align: center;
+}
+
+.footer-links a {
+    color: #dfedda;
+    text-decoration: none;
+    margin: 0 10px;
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .navbar ul {
+        margin-top: 15px;
+        gap: 10px;
+    }
+
+    .page-header h1 {
+        font-size: 1.8rem;
+    }
+
+    .catalog-grid {
+        grid-template-columns: 1fr; /* Una tarjeta por fila */
+        padding: 20px 5%;
+        gap: 20px;
+    }
+
+    .property-card {
+        max-width: 100%;
+    }
+
+    .card-image {
+        height: 200px; /* Imagen un poco más baja para ahorrar espacio */
+    }
+
+    /* Flechas centradas */
+    .pagination {
+        justify-content: center; 
+        padding-bottom: 30px;
+    }
+
+        footer {
+        padding: 30px 15px; /* Reducimos el espacio a los lados para pantallas pequeñas */
+    }
+
+    .footer-content {
+        display: flex;
+        flex-direction: column;
+        gap: 15px; /* Separación limpia entre el copyright y los enlaces */
+    }
+
+    .footer-links {
+        display: flex;
+        flex-direction: column; /* Apilamos los enlaces uno sobre otro */
+        gap: 15px; 
+    }
+
+    .footer-links a {
+        margin: 0; /* Quitamos el margen lateral anterior */
+        font-size: 1rem; /* Hacemos la letra un poco más grande para que sea fácil de tocar */
+        padding: 5px 0; /* Espacio extra para los dedos */
+    }
+}

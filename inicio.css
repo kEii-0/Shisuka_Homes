@@ -1,0 +1,367 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background-color: #dfedda;
+    overflow-x: hidden;
+}
+
+.hero {
+    width: 100%;
+    height: 100vh; /* Ocupa toda la pantalla inicial */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.back-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: -1;
+}
+
+/* --- HEADER --- */
+header {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    padding: 10px 40px; /* Padding reducido para que sea pequeño */
+    z-index: 999;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo img {
+    height: 100px;
+    width: auto;
+    margin-top: 0.5cm;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+}
+
+/* --- BUSCADOR --- */
+.bla-content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative; 
+    z-index: 200; /* Aseguramos que esté por encima del video y la capa oscura */
+}
+
+.blaContainer {
+    width: 420px;
+    height: 55px;
+    background: linear-gradient(to bottom, #ffd5d5, #d3f3c8);
+    border-radius: 40px;
+    padding: 4px; /* Este es el grosor del borde de color */
+    box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.3);
+    box-sizing: border-box;
+    display: flex; /* Centra el contenido */
+}
+
+/* Regla nueva para que el form llene el espacio */
+.blaContainer form {
+    width: 100%;
+    height: 100%;
+    display: flex;
+}
+
+input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: white; /* El fondo blanco centrado */
+    border-radius: 40px;
+    padding: 0 20px;
+    font-size: 15px;
+    box-sizing: border-box;
+    cursor: text;
+}
+
+
+/* --- SECCIÓN ACORDEÓN --- */
+.accordion-section {
+    background-color: #dfedda; 
+    padding: 60px 5%;
+    text-align: center;
+}
+
+.info-grid {
+     
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 60px 10%;
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.37);
+    backdrop-filter: blur(12px);
+    border: 2px solid rgba(157, 197, 142, 0.884);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgb(255, 197, 200);
+}
+
+.full-width {grid-column: span 3; }
+
+h1 {
+    font-family: 'Dancing Script', cursive; 
+    font-size: 3.5rem;
+}
+
+.text {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.5rem;
+}
+.section-title {
+    font-family: 'Dancing Script', cursive; 
+    font-size: 2.6rem;
+    color: #374433;
+    margin-top: 50px;
+    margin-bottom: 40px;
+}
+
+.accordion-container {
+    display: flex;
+    width: 100%;
+    height: 480px;
+    gap: 12px;
+}
+
+.accordion-item {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.accordion-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* EFECTO GLASS AL PASAR EL MOUSE */
+.glass-caption {
+    position: absolute;
+    bottom: -100px;
+    left: 15px;
+    right: 15px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    color: white;
+    text-align: left;
+    opacity: 0;
+    transition: all 0.5s ease;
+}
+
+.accordion-item:hover {
+    flex: 5;
+}
+
+.accordion-item:hover .glass-caption {
+    bottom: 15px;
+    opacity: 1;
+}
+
+label {
+ background-color: white;
+ display: flex;
+ align-items: center;
+ gap: 14px;
+ padding: 10px 15px 10px 10px;
+ cursor: pointer;
+ user-select: none;
+ border-radius: 10px;
+ box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+ color: black;
+}
+
+ input .favorite{
+ display: none;
+}
+
+input:checked + label svg {
+ fill: hsl(0deg 100% 50%);
+ stroke: hsl(0deg 100% 50%);
+ animation: heartButton 1s;
+}
+
+@keyframes heartButton {
+ 0% {
+  transform: scale(1);
+ }
+
+ 25% {
+  transform: scale(1.3);
+ }
+
+ 50% {
+  transform: scale(1);
+ }
+
+ 75% {
+  transform: scale(1.3);
+ }
+
+ 100% {
+  transform: scale(1);
+ }
+}
+
+input + label .action {
+ position: relative;
+ overflow: hidden;
+ display: grid;
+}
+
+input + label .action span {
+ grid-column-start: 1;
+ grid-column-end: 1;
+ grid-row-start: 1;
+ grid-row-end: 1;
+ transition: all .5s;
+}
+
+input + label .action span.option-1 {
+ transform: translate(0px,0%);
+ opacity: 1;
+}
+
+input:checked + label .action span.option-1 {
+ transform: translate(0px,-100%);
+ opacity: 0;
+}
+
+input + label .action span.option-2 {
+ transform: translate(0px,100%);
+ opacity: 0;
+}
+
+input:checked + label .action span.option-2 {
+ transform: translate(0px,0%);
+ opacity: 1;
+}
+
+
+/* --- FOOTER --- */
+footer {
+    background-color: #2d362a; 
+    color: #dfedda;
+    padding: 40px 0;
+    text-align: center;
+}
+
+.footer-links a {
+    color: #dfedda;
+    text-decoration: none;
+    margin: 0 10px;
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+ /*responsive*/
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .navbar ul {
+        margin-top: 15px;
+        gap: 10px;
+    }
+
+    /* Buscador*/
+    .InputContainer {
+        width: 90%; 
+        height: 50px;
+    }
+
+    /*Acordeón */
+    .accordion-container {
+        flex-direction: column; /* Pasa de horizontal a vertical */
+        height: auto; 
+    }
+
+    .accordion-item {
+        width: 100%;
+        height: 180px; 
+    }
+
+    .accordion-item:hover {
+        flex: none; /* Desactiva el crecimiento horizontal */
+        height: 350px; /* Se expande hacia abajo */
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+        footer {
+        padding: 30px 15px; /* Reducimos el espacio a los lados para pantallas pequeñas */
+    }
+
+    .footer-content {
+        display: flex;
+        flex-direction: column;
+        gap: 15px; /* Separación limpia entre el copyright y los enlaces */
+    }
+
+    .footer-links {
+        display: flex;
+        flex-direction: column; /* Apilamos los enlaces uno sobre otro */
+        gap: 15px; 
+    }
+
+    .footer-links a {
+        margin: 0; /* Quitamos el margen lateral anterior */
+        font-size: 1rem; /* Hacemos la letra un poco más grande para que sea fácil de tocar */
+        padding: 5px 0; /* Espacio extra para los dedos */
+    }
+}
